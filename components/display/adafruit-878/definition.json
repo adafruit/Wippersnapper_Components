@@ -6,9 +6,6 @@
     "published": true,
     "description": "7-Segment LED Matrix with I2C Backpack (HT16K33).",
     "adafruitProductIds": [878],
-    "oldNames": [
-        "7seg"
-    ],
     "displayType": "led_backpack",
     "driver": "HT16K33",
     "panel": "4digit-7seg",

@@ -6,10 +6,6 @@
     "published": true,
     "description": "Monochrome 1.12\" 128x128 OLED display with SH1107 driver over I2C.",
     "adafruitProductIds": [5297],
-    "oldNames": [
-        "oled128x128m112",
-        "oled128x128m112lg"
-    ],
     "displayType": "oled",
     "driver": "SH1107",
     "panel": "128x128",

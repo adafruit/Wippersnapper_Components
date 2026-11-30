@@ -33,10 +33,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Check flat display ids and oldNames
+      - name: Check flat display ids
         run: |
           EXIT_VALUE=0
-          declare -A SEEN
 
           # every display definition lives one level deep: components/display/<id>/definition.json
           for def in $(find components/display -name definition.json | sort); do
@@ -51,19 +50,6 @@ jobs:
               echo "❌ $id: ${#id} chars, max 63 (ws.display.Add.name)"
               EXIT_VALUE=1
             fi
-            SEEN[$id]=$id
-          done
-
-          # an oldNames entry must not equal another id or another definition's oldNames entry
-          for def in $(find components/display -mindepth 2 -maxdepth 2 -name definition.json | sort); do
-            id=$(basename "$(dirname "$def")")
-            for old in $(jq -r '.oldNames[]?' "$def"); do
-              if [[ -n ${SEEN[$old]} ]]; then
-                echo "❌ $id: oldNames entry '$old' collides with '${SEEN[$old]}'"
-                EXIT_VALUE=1
-              fi
-              SEEN[$old]=$id
-            done
           done
 
           [[ $EXIT_VALUE = 0 ]] && echo "✅ display folder names OK"

@@ -51,13 +51,6 @@
             },
             "uniqueItems": true
         },
-        "oldNames": {
-            "description": "Previous component folder names from v1 (display/ and i2c_output/) for migration of existing user configurations.",
-            "type": "array",
-            "items": {
-                "type": "string"
-            }
-        },
         "displayType": {
             "description": "The class of display (maps to ws.display.Add DisplayClass enum)",
             "type": "string",

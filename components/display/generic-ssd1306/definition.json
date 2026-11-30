@@ -5,10 +5,6 @@
     "documentationURL": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4808/MDOB064032AV-WI.pdf",
     "published": true,
     "description": "Monochrome 64x32 OLED display with SSD1306 driver over I2C.",
-    "oldNames": [
-        "oled64x32default",
-        "oled64x32large"
-    ],
     "displayType": "oled",
     "driver": "SSD1306",
     "panel": "64x32",

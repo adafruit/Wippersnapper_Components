@@ -6,10 +6,6 @@
     "published": true,
     "description": "Monochrome 128x64 OLED FeatherWing display with SH1107 driver over I2C.",
     "adafruitProductIds": [4650],
-    "oldNames": [
-        "fthrwingoled128x64",
-        "fthrwingoled128x64lg"
-    ],
     "displayType": "oled",
     "driver": "SH1107",
     "panel": "128x64featherwing",

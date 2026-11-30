@@ -6,9 +6,6 @@
     "published": true,
     "description": "Adafruit 1.14\" 240x135 Color TFT Display + MicroSD Card Breakout - ST7789",
     "adafruitProductIds": [4383],
-    "oldNames": [
-        "tft-114"
-    ],
     "displayType": "tft",
     "driver": "ST7789",
     "panel": "1.14-240x135",

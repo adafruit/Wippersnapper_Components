@@ -6,9 +6,6 @@
     "published": true,
     "description": "Quad Alphanumeric segmented display. 0.54\" digits w/ I2C backpack (STEMMA QT / Qwiic).",
     "adafruitProductIds": [1911],
-    "oldNames": [
-        "quadalphanum"
-    ],
     "displayType": "led_backpack",
     "driver": "HT16K33",
     "panel": "quadalphanum",

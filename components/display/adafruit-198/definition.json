@@ -6,9 +6,6 @@
     "published": true,
     "description": "Standard 20x4 HD44780 LCD character display with I2C backpack (MCP23008).",
     "adafruitProductIds": [198, 292],
-    "oldNames": [
-        "chardisplay20x4"
-    ],
     "displayType": "char_lcd",
     "driver": "MCP23008",
     "panel": "20x4",
