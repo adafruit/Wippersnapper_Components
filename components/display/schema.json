@@ -64,15 +64,42 @@
             ]
         },
         "driver": {
-            "description": "Driver chip name string (e.g. \"SSD1680\", \"ST7789\", \"SSD1306\", \"HT16K33\"), or \"auto\" for an EPD whose firmware probes the chip at start-up (e.g. MagTag)",
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 32
+            "description": "Driver chip name string (e.g. \"SSD1680\", \"ST7789\", \"SSD1306\", \"HT16K33\"), or \"auto\" for an EPD whose firmware probes the chip at start-up (e.g. MagTag). An array lists every driver this definition supports.",
+            "oneOf": [
+                {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                }
+            ]
         },
         "panel": {
-            "description": "Panel identifier for same-driver disambiguation. Format: \"{size}-{WxH}-{mode}\" or \"adafruit-{product_id}\"",
-            "type": "string",
-            "maxLength": 32
+            "description": "Panel identifier for same-driver disambiguation. Format: \"{size}-{WxH}-{mode}\" or \"adafruit-{product_id}\". An array lists every panel this definition covers.",
+            "oneOf": [
+                {
+                    "type": "string",
+                    "maxLength": 32
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "maxLength": 32
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                }
+            ]
         },
         "spiBus": {
             "description": "SPI bus number for EPD and TFT displays (maps to ws.display.DisplaySpiDescriptor; displayType selects EPD vs TFT).",

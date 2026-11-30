@@ -311,8 +311,8 @@ All display settings are top-level fields. `displayType` selects which of the ty
 | Field          | Type    | Description |
 |----------------|---------|-------------|
 | `displayType`  | string  | **(required)** `epd`, `tft`, `oled`, `led_backpack`, or `char_lcd` (maps to the `ws.display.Add` DisplayClass). |
-| `driver`       | string  | **(required)** Driver chip name (`SSD1680`, `ST7789`, `SSD1306`, `HT16K33`), or `auto` for an EPD that probes its chip. |
-| `panel`        | string  | Panel identifier to tell apart panels on the same driver. |
+| `driver`       | string or array | **(required)** Driver chip name (`SSD1680`, `ST7789`, `SSD1306`, `HT16K33`), or `auto` for an EPD that probes its chip; or an array of them. |
+| `panel`        | string or array | Panel identifier to tell apart panels on the same driver, or an array of them. |
 | `spiBus`       | integer | SPI bus number (`epd`, `tft`). |
 | `i2cAddresses` | array   | I2C addresses as hex strings, first is the default (`oled`, `led_backpack`, `char_lcd`). |
 | `width`        | integer | Width in pixels (`epd`, `tft`, `oled`). |

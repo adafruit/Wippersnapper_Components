@@ -1,5 +1,5 @@
 {
-    "displayName": "2.13\" Mono eInk (2024+)",
+    "displayName": "2.13\" Mono eInk",
     "vendor": "Adafruit",
     "productURL": "https://www.adafruit.com/product/4195",
     "documentationURL": "https://learn.adafruit.com/adafruit-2-13-eink-display-breakouts-and-featherwings",
@@ -8,7 +8,7 @@
     "adafruitProductIds": [4195],
     "displayType": "epd",
     "driver": "SSD1680",
-    "panel": "2.13-250x122-mono-rev2024",
+    "panel": ["2.13-250x122-mono-rev2024", "2.13-250x122-mono-pre2024"],
     "spiBus": 0,
     "mode": "mono",
     "width": 250,
