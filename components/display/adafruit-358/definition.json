@@ -6,18 +6,12 @@
     "published": true,
     "description": "Adafruit 1.8\" 128x160 Color TFT LCD display with MicroSD Card Breakout - ST7735R.",
     "adafruitProductIds": [358],
-    "displayType": {
-        "type": "tft",
-        "driver": "ST7735R",
-        "panel": "1.8-128x160",
-        "spi": {
-            "bus": 0
-        },
-        "tftConfig": {
-            "width": 160,
-            "height": 128,
-            "rotation": 1,
-            "textSize": 2
-        }
-    }
+    "displayType": "tft",
+    "driver": "ST7735R",
+    "panel": "1.8-128x160",
+    "spiBus": 0,
+    "width": 160,
+    "height": 128,
+    "rotation": 1,
+    "textSize": 2
 }

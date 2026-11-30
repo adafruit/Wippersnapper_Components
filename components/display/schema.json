@@ -4,8 +4,9 @@
     "type": "object",
     "required": [
         "displayName",
+        "vendor",
         "displayType",
-        "vendor"
+        "driver"
     ],
     "additionalProperties": false,
     "properties": {
@@ -58,186 +59,382 @@
             }
         },
         "displayType": {
-            "description": "Display configuration and type, maps to ws.display.Add",
-            "type": "object",
-            "required": [
-                "type",
-                "driver"
+            "description": "The class of display (maps to ws.display.Add DisplayClass enum)",
+            "type": "string",
+            "enum": [
+                "unspecified",
+                "epd",
+                "tft",
+                "oled",
+                "led_backpack",
+                "char_lcd"
+            ]
+        },
+        "driver": {
+            "description": "Driver chip name string (e.g. \"SSD1680\", \"ST7789\", \"SSD1306\", \"HT16K33\"), or \"auto\" for an EPD whose firmware probes the chip at start-up (e.g. MagTag)",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+        },
+        "panel": {
+            "description": "Panel identifier for same-driver disambiguation. Format: \"{size}-{WxH}-{mode}\" or \"adafruit-{product_id}\"",
+            "type": "string",
+            "maxLength": 32
+        },
+        "spiBus": {
+            "description": "SPI bus number for EPD and TFT displays (maps to ws.display.DisplaySpiDescriptor; displayType selects EPD vs TFT).",
+            "type": "integer",
+            "minimum": 0
+        },
+        "i2cAddresses": {
+            "description": "I2C addresses for OLED, LED backpack and character LCD displays (hex strings, e.g. [\"0x3C\", \"0x3D\"]). First entry is the default.",
+            "type": "array",
+            "items": {
+                "type": "string",
+                "pattern": "^0x[0-9A-Fa-f]{2}$"
+            },
+            "minItems": 1
+        },
+        "width": {
+            "description": "Width of the display, in pixels",
+            "type": "integer",
+            "minimum": 1
+        },
+        "height": {
+            "description": "Height of the display, in pixels",
+            "type": "integer",
+            "minimum": 1
+        },
+        "rotation": {
+            "description": "Default rotation (0-3, 90° steps)",
+            "type": "integer",
+            "enum": [
+                0,
+                1,
+                2,
+                3
+            ]
+        },
+        "textSize": {
+            "type": "integer",
+            "description": "The default text size for the display (Scale of 8x5 px font)"
+        },
+        "mode": {
+            "type": "string",
+            "enum": [
+                "unspecified",
+                "grayscale4",
+                "mono"
             ],
-            "properties": {
-                "type": {
-                    "description": "The class of display (maps to DisplayClass enum)",
-                    "type": "string",
-                    "enum": [
-                        "unspecified",
-                        "epd",
-                        "tft",
-                        "oled",
-                        "led_backpack",
-                        "char_lcd"
-                    ]
-                },
-                "driver": {
-                    "description": "Driver chip name string (e.g. \"SSD1680\", \"ST7789\", \"SSD1306\", \"HT16K33\"), or \"auto\" for an EPD whose firmware probes the chip at start-up (e.g. MagTag)",
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 32
-                },
-                "panel": {
-                    "description": "Panel identifier for same-driver disambiguation. Format: \"{size}-{WxH}-{mode}\" or \"adafruit-{product_id}\"",
-                    "type": "string",
-                    "maxLength": 32
-                },
-                "spi": {
-                    "description": "SPI configuration for EPD and TFT displays (maps to ws.display.DisplaySpiDescriptor; displayType.type selects EPD vs TFT).",
-                    "type": "object",
-                    "properties": {
-                        "bus": {
-                            "type": "integer"
-                        }
+            "description": "EPD color mode"
+        },
+        "brightness": {
+            "description": "Brightness level 0 (off) to 15 (full)",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+        },
+        "alignment": {
+            "description": "Text alignment",
+            "type": "string",
+            "enum": [
+                "left",
+                "right"
+            ]
+        },
+        "rows": {
+            "description": "Number of text rows",
+            "type": "integer",
+            "minimum": 1
+        },
+        "columns": {
+            "description": "Number of text columns",
+            "type": "integer",
+            "minimum": 1
+        }
+    },
+    "allOf": [
+        {
+            "if": {
+                "properties": {
+                    "displayType": {
+                        "const": "epd"
                     }
                 },
-                "i2c": {
-                    "description": "I2C configuration for OLED/LED backpack/Character LCD displays.",
-                    "type": "object",
-                    "properties": {
-                        "addresses": {
-                            "description": "List of supported I2C addresses for this device (hex strings, e.g. [\"0x3C\", \"0x3D\"]). First entry is the default.",
-                            "type": "array",
-                            "items": {
-                                "type": "string",
-                                "pattern": "^0x[0-9A-Fa-f]{2}$"
-                            }
-                        }
-                    }
-                },
-                "epdConfig": {
-                    "description": "Configuration for EPD displays",
-                    "type": "object",
-                    "required": [
-                        "mode",
-                        "width",
-                        "height",
-                        "textSize"
-                    ],
-                    "properties": {
-                        "mode": {
-                            "type": "string",
-                            "enum": [
-                                "unspecified",
-                                "grayscale4",
-                                "mono"
+                "required": [
+                    "displayType"
+                ]
+            },
+            "then": {
+                "required": [
+                    "mode",
+                    "width",
+                    "height",
+                    "textSize"
+                ],
+                "not": {
+                    "anyOf": [
+                        {
+                            "required": [
+                                "i2cAddresses"
                             ]
                         },
-                        "width": {
-                            "description": "Width of the EPD display, in pixels",
-                            "type": "integer",
-                            "minimum": 1
+                        {
+                            "required": [
+                                "rotation"
+                            ]
                         },
-                        "height": {
-                            "description": "Height of the EPD display, in pixels",
-                            "type": "integer",
-                            "minimum": 1
+                        {
+                            "required": [
+                                "brightness"
+                            ]
                         },
-                        "textSize": {
-                            "type": "integer",
-                            "description": "The default text size for the display (Scale of 8x5 px font)"
+                        {
+                            "required": [
+                                "alignment"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "rows"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "columns"
+                            ]
                         }
+                    ]
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "displayType": {
+                        "const": "tft"
                     }
                 },
-                "tftConfig": {
-                    "description": "Configuration for TFT displays",
-                    "type": "object",
-                    "required": [
-                        "width",
-                        "height",
-                        "rotation",
-                        "textSize"
-                    ],
-                    "properties": {
-                        "width": {
-                            "type": "integer",
-                            "minimum": 1
+                "required": [
+                    "displayType"
+                ]
+            },
+            "then": {
+                "required": [
+                    "width",
+                    "height",
+                    "rotation",
+                    "textSize"
+                ],
+                "not": {
+                    "anyOf": [
+                        {
+                            "required": [
+                                "i2cAddresses"
+                            ]
                         },
-                        "height": {
-                            "type": "integer",
-                            "minimum": 1
+                        {
+                            "required": [
+                                "mode"
+                            ]
                         },
-                        "rotation": {
-                            "type": "integer",
-                            "enum": [0, 1, 2, 3]
+                        {
+                            "required": [
+                                "brightness"
+                            ]
                         },
-                        "textSize": {
-                            "type": "integer",
-                            "description": "The default text size for the display (Scale of 8x5 px font)"
+                        {
+                            "required": [
+                                "alignment"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "rows"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "columns"
+                            ]
                         }
+                    ]
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "displayType": {
+                        "const": "oled"
                     }
                 },
-                "displayConfig": {
-                    "description": "Generic display properties (for OLED and other pixel displays)",
-                    "type": "object",
-                    "required": [
-                        "width",
-                        "height",
-                        "textSize"
-                    ],
-                    "properties": {
-                        "width": {
-                            "type": "integer",
-                            "minimum": 1
+                "required": [
+                    "displayType"
+                ]
+            },
+            "then": {
+                "required": [
+                    "width",
+                    "height",
+                    "textSize"
+                ],
+                "not": {
+                    "anyOf": [
+                        {
+                            "required": [
+                                "spiBus"
+                            ]
                         },
-                        "height": {
-                            "type": "integer",
-                            "minimum": 1
+                        {
+                            "required": [
+                                "mode"
+                            ]
                         },
-                        "rotation": {
-                            "type": "integer",
-                            "enum": [0, 1, 2, 3]
+                        {
+                            "required": [
+                                "brightness"
+                            ]
                         },
-                        "textSize": {
-                            "type": "integer",
-                            "description": "The default text size for the display (Scale of 8x5 px font)"
+                        {
+                            "required": [
+                                "alignment"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "rows"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "columns"
+                            ]
                         }
+                    ]
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "displayType": {
+                        "const": "led_backpack"
                     }
                 },
-                "ledBackpackConfig": {
-                    "description": "Configuration for LED backpack displays (HT16K33-based)",
-                    "type": "object",
-                    "properties": {
-                        "brightness": {
-                            "description": "Brightness level 0 (off) to 15 (full)",
-                            "type": "integer",
-                            "minimum": 0,
-                            "maximum": 15
+                "required": [
+                    "displayType"
+                ]
+            },
+            "then": {
+                "required": [],
+                "not": {
+                    "anyOf": [
+                        {
+                            "required": [
+                                "spiBus"
+                            ]
                         },
-                        "alignment": {
-                            "description": "Text alignment",
-                            "type": "string",
-                            "enum": ["left", "right"]
+                        {
+                            "required": [
+                                "width"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "height"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "rotation"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "textSize"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "mode"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "rows"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "columns"
+                            ]
                         }
+                    ]
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "displayType": {
+                        "const": "char_lcd"
                     }
                 },
-                "charLcdConfig": {
-                    "description": "Configuration for character LCD displays",
-                    "type": "object",
-                    "required": [
-                        "rows",
-                        "columns"
-                    ],
-                    "properties": {
-                        "rows": {
-                            "description": "Number of text rows",
-                            "type": "integer",
-                            "minimum": 1
+                "required": [
+                    "displayType"
+                ]
+            },
+            "then": {
+                "required": [
+                    "rows",
+                    "columns"
+                ],
+                "not": {
+                    "anyOf": [
+                        {
+                            "required": [
+                                "spiBus"
+                            ]
                         },
-                        "columns": {
-                            "description": "Number of text columns",
-                            "type": "integer",
-                            "minimum": 1
+                        {
+                            "required": [
+                                "width"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "height"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "rotation"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "textSize"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "mode"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "brightness"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "alignment"
+                            ]
                         }
-                    }
+                    ]
                 }
             }
         }
-    }
+    ]
 }

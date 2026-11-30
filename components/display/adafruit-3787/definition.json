@@ -9,18 +9,12 @@
     "oldNames": [
         "tft-154-wide-angle"
     ],
-    "displayType": {
-        "type": "tft",
-        "driver": "ST7789",
-        "panel": "1.54-240x240",
-        "spi": {
-            "bus": 0
-        },
-        "tftConfig": {
-            "width": 240,
-            "height": 240,
-            "rotation": 0,
-            "textSize": 3
-        }
-    }
+    "displayType": "tft",
+    "driver": "ST7789",
+    "panel": "1.54-240x240",
+    "spiBus": 0,
+    "width": 240,
+    "height": 240,
+    "rotation": 0,
+    "textSize": 3
 }

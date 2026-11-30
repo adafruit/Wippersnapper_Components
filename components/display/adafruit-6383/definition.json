@@ -8,18 +8,12 @@
     "adafruitProductIds": [
         6383
     ],
-    "displayType": {
-        "type": "epd",
-        "driver": "SSD1680",
-        "panel": "2.13-250x122-mono-bare",
-        "spi": {
-            "bus": 0
-        },
-        "epdConfig": {
-            "mode": "mono",
-            "width": 250,
-            "height": 122,
-            "textSize": 2
-        }
-    }
+    "displayType": "epd",
+    "driver": "SSD1680",
+    "panel": "2.13-250x122-mono-bare",
+    "spiBus": 0,
+    "mode": "mono",
+    "width": 250,
+    "height": 122,
+    "textSize": 2
 }

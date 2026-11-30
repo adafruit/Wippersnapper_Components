@@ -10,20 +10,11 @@
         "oled128x32default",
         "oled128x32large"
     ],
-    "displayType": {
-        "type": "oled",
-        "driver": "SSD1306",
-        "panel": "128x32",
-        "i2c": {
-            "addresses": [
-                "0x3C",
-                "0x3D"
-            ]
-        },
-        "displayConfig": {
-            "width": 128,
-            "height": 32,
-            "textSize": 1
-        }
-    }
+    "displayType": "oled",
+    "driver": "SSD1306",
+    "panel": "128x32",
+    "i2cAddresses": ["0x3C", "0x3D"],
+    "width": 128,
+    "height": 32,
+    "textSize": 1
 }

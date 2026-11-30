@@ -9,25 +9,10 @@
     "oldNames": [
         "7seg"
     ],
-    "displayType": {
-        "type": "led_backpack",
-        "driver": "HT16K33",
-        "panel": "4digit-7seg",
-        "i2c": {
-            "addresses": [
-                "0x70",
-                "0x71",
-                "0x72",
-                "0x73",
-                "0x74",
-                "0x75",
-                "0x76",
-                "0x77"
-            ]
-        },
-        "ledBackpackConfig": {
-            "brightness": 8,
-            "alignment": "right"
-        }
-    }
+    "displayType": "led_backpack",
+    "driver": "HT16K33",
+    "panel": "4digit-7seg",
+    "i2cAddresses": ["0x70", "0x71", "0x72", "0x73", "0x74", "0x75", "0x76", "0x77"],
+    "brightness": 8,
+    "alignment": "right"
 }

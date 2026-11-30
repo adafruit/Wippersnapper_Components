@@ -6,18 +6,12 @@
     "published": true,
     "description": "Adafruit 2.2\" 320x240 18-bit color TFT LCD display with MicroSD card breakout - ILI9341.",
     "adafruitProductIds": [1480],
-    "displayType": {
-        "type": "tft",
-        "driver": "ILI9341",
-        "panel": "2.2-320x240",
-        "spi": {
-            "bus": 0
-        },
-        "tftConfig": {
-            "width": 240,
-            "height": 320,
-            "rotation": 1,
-            "textSize": 2
-        }
-    }
+    "displayType": "tft",
+    "driver": "ILI9341",
+    "panel": "2.2-320x240",
+    "spiBus": 0,
+    "width": 240,
+    "height": 320,
+    "rotation": 1,
+    "textSize": 2
 }

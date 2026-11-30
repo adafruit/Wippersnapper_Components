@@ -10,19 +10,11 @@
         "fthrwingoled128x32",
         "fthrwingoled128x32lg"
     ],
-    "displayType": {
-        "type": "oled",
-        "driver": "SSD1306",
-        "panel": "128x32featherwing",
-        "i2c": {
-            "addresses": [
-                "0x3C"
-            ]
-        },
-        "displayConfig": {
-            "width": 128,
-            "height": 32,
-            "textSize": 1
-        }
-    }
+    "displayType": "oled",
+    "driver": "SSD1306",
+    "panel": "128x32featherwing",
+    "i2cAddresses": ["0x3C"],
+    "width": 128,
+    "height": 32,
+    "textSize": 1
 }

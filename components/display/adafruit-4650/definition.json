@@ -10,20 +10,11 @@
         "fthrwingoled128x64",
         "fthrwingoled128x64lg"
     ],
-    "displayType": {
-        "type": "oled",
-        "driver": "SH1107",
-        "panel": "128x64featherwing",
-        "i2c": {
-            "addresses": [
-                "0x3D",
-                "0x3C"
-            ]
-        },
-        "displayConfig": {
-            "width": 128,
-            "height": 64,
-            "textSize": 1
-        }
-    }
+    "displayType": "oled",
+    "driver": "SH1107",
+    "panel": "128x64featherwing",
+    "i2cAddresses": ["0x3D", "0x3C"],
+    "width": 128,
+    "height": 64,
+    "textSize": 1
 }

@@ -9,18 +9,12 @@
     "oldNames": [
         "eink-583-monochrome-648x480"
     ],
-    "displayType": {
-        "type": "epd",
-        "driver": "UC8179",
-        "panel": "5.83-648x480-mono",
-        "spi": {
-            "bus": 0
-        },
-        "epdConfig": {
-            "mode": "mono",
-            "width": 648,
-            "height": 480,
-            "textSize": 3
-        }
-    }
+    "displayType": "epd",
+    "driver": "UC8179",
+    "panel": "5.83-648x480-mono",
+    "spiBus": 0,
+    "mode": "mono",
+    "width": 648,
+    "height": 480,
+    "textSize": 3
 }

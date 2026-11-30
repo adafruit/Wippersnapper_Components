@@ -6,18 +6,12 @@
     "published": true,
     "description": "2.13\" 250x122 Monochrome eInk FeatherWing (SSD1680). Revised panel sold from 2024 onwards - select this if purchased in 2024 or later.",
     "adafruitProductIds": [4195],
-    "displayType": {
-        "type": "epd",
-        "driver": "SSD1680",
-        "panel": "2.13-250x122-mono-rev2024",
-        "spi": {
-            "bus": 0
-        },
-        "epdConfig": {
-            "mode": "mono",
-            "width": 250,
-            "height": 122,
-            "textSize": 2
-        }
-    }
+    "displayType": "epd",
+    "driver": "SSD1680",
+    "panel": "2.13-250x122-mono-rev2024",
+    "spiBus": 0,
+    "mode": "mono",
+    "width": 250,
+    "height": 122,
+    "textSize": 2
 }
