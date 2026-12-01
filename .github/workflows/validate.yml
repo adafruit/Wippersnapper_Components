@@ -198,10 +198,21 @@ jobs:
       FILES: ${{ needs.gather-relevant-files.outputs.files }}
     steps:
       - uses: actions/checkout@v7
-      - uses: mfinelli/setup-imagemagick@7bcb45380be40873a59cc0d4a457ec9228b6c84c # v8.0.0
+      - name: Install ImageMagick
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends imagemagick
       - name: Validate Image Dimensions
         run: |
           EXIT_VALUE=0
+
+          # apt may ship ImageMagick 6 (no `magick` wrapper) or 7
+          if command -v magick >/dev/null 2>&1; then
+            IDENTIFY="magick identify"
+          else
+            IDENTIFY="identify"
+          fi
+          $IDENTIFY -version | head -1
 
           MAX_WIDTH=400
           MAX_HEIGHT=300
@@ -215,8 +226,8 @@ jobs:
             fi
 
             # use imagemagick to pull the dimensions
-            WIDTH=`magick identify -ping -format "%w" ${FILE}[0]`
-            HEIGHT=`magick identify -ping -format "%h" ${FILE}[0]`
+            WIDTH=`$IDENTIFY -ping -format "%w" ${FILE}[0]`
+            HEIGHT=`$IDENTIFY -ping -format "%h" ${FILE}[0]`
             EXPECTED_HEIGHT=$(("$WIDTH"*3/4))
 
             NOT_4_3_RATIO=false
