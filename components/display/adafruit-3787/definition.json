@@ -9,7 +9,6 @@
     "displayType": "tft",
     "driver": "ST7789",
     "panel": "1.54-240x240",
-    "spiBus": 0,
     "width": 240,
     "height": 240,
     "rotation": 0,

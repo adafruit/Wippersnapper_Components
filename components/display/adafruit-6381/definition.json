@@ -9,7 +9,6 @@
     "displayType": "epd",
     "driver": "SSD1683",
     "panel": "4.2-400x300-mono",
-    "spiBus": 0,
     "mode": "mono",
     "width": 400,
     "height": 300,

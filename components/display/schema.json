@@ -101,11 +101,6 @@
                 }
             ]
         },
-        "spiBus": {
-            "description": "SPI bus number for EPD and TFT displays (maps to ws.display.DisplaySpiDescriptor; displayType selects EPD vs TFT).",
-            "type": "integer",
-            "minimum": 0
-        },
         "i2cAddresses": {
             "description": "I2C addresses for OLED, LED backpack and character LCD displays (hex strings, e.g. [\"0x3C\", \"0x3D\"]). First entry is the default.",
             "type": "array",
@@ -303,11 +298,6 @@
                     "anyOf": [
                         {
                             "required": [
-                                "spiBus"
-                            ]
-                        },
-                        {
-                            "required": [
                                 "mode"
                             ]
                         },
@@ -350,11 +340,6 @@
                 "required": [],
                 "not": {
                     "anyOf": [
-                        {
-                            "required": [
-                                "spiBus"
-                            ]
-                        },
                         {
                             "required": [
                                 "width"
@@ -412,11 +397,6 @@
                 ],
                 "not": {
                     "anyOf": [
-                        {
-                            "required": [
-                                "spiBus"
-                            ]
-                        },
                         {
                             "required": [
                                 "width"

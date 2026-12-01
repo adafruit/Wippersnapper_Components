@@ -9,7 +9,6 @@
     "displayType": "epd",
     "driver": "UC8151D",
     "panel": "2.9-296x128-mono",
-    "spiBus": 0,
     "mode": "mono",
     "width": 296,
     "height": 128,

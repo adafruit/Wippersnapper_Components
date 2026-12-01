@@ -313,7 +313,6 @@ All display settings are top-level fields. `displayType` selects which of the ty
 | `displayType`  | string  | **(required)** `epd`, `tft`, `oled`, `led_backpack`, or `char_lcd` (maps to the `ws.display.Add` DisplayClass). |
 | `driver`       | string or array | **(required)** Driver chip name (`SSD1680`, `ST7789`, `SSD1306`, `HT16K33`), or `auto` for an EPD that probes its chip; or an array of them. |
 | `panel`        | string or array | Panel identifier to tell apart panels on the same driver, or an array of them. |
-| `spiBus`       | integer | SPI bus number (`epd`, `tft`). |
 | `i2cAddresses` | array   | I2C addresses as hex strings, first is the default (`oled`, `led_backpack`, `char_lcd`). |
 | `width`        | integer | Width in pixels (`epd`, `tft`, `oled`). |
 | `height`       | integer | Height in pixels (`epd`, `tft`, `oled`). |
@@ -347,7 +346,6 @@ Required by type:
   "displayType": "tft",
   "driver": "ST7789",
   "panel": "1.14-240x135",
-  "spiBus": 0,
   "width": 135,
   "height": 240,
   "rotation": 3,
@@ -367,7 +365,6 @@ Required by type:
   "displayType": "epd",
   "driver": "auto",
   "panel": "2.9-296x128-magtag",
-  "spiBus": 0,
   "mode": "grayscale4",
   "width": 296,
   "height": 128,
