@@ -286,7 +286,7 @@ I2C output components represent I2C-connected display devices such as character 
 
 ### Display
 
-Display components represent SPI-connected TFT and E-Ink (EPD) screens, and I2C-connected OLEDs, LED backpacks and character LCDs.
+Display components represent TFT and E-Ink/ePaper (EPD) screens, OLEDs, LED backpacks, and character LCDs.
 
 **Required fields:** `displayName`, `vendor`, `displayType`, `driver`
 
@@ -306,14 +306,15 @@ Each display is one folder, `components/display/<id>/`, one level deep. There is
 
 Names use `[a-z0-9-]` only and are at most 63 characters (the `ws.display.Add.name` limit).
 
-All display settings are top-level fields. `displayType` selects which of the type-specific fields apply; fields for other types are rejected.
+All display settings are top-level fields. `displayType` selects which of the type-specific fields apply; fields for other types are rejected. Every display must have `spiSupported`, `i2cAddresses`, or both.
 
 | Field          | Type    | Description |
 |----------------|---------|-------------|
 | `displayType`  | string  | **(required)** `epd`, `tft`, `oled`, `led_backpack`, or `char_lcd` (maps to the `ws.display.Add` DisplayClass). |
 | `driver`       | string or array | **(required)** Driver chip name (`SSD1680`, `ST7789`, `SSD1306`, `HT16K33`), or `auto` for an EPD that probes its chip; or an array of them. |
 | `panel`        | string or array | Panel identifier to tell apart panels on the same driver, or an array of them. |
-| `i2cAddresses` | array   | I2C addresses as hex strings, first is the default (`oled`, `led_backpack`, `char_lcd`). |
+| `spiSupported` | boolean | Display connects over SPI. |
+| `i2cAddresses` | array   | I2C addresses display supports as hex strings, first is the default. |
 | `width`        | integer | Width in pixels (`epd`, `tft`, `oled`). |
 | `height`       | integer | Height in pixels (`epd`, `tft`, `oled`). |
 | `rotation`     | integer | Rotation `0`–`3` (`tft`, `oled`). |
@@ -346,6 +347,7 @@ Required by type:
   "displayType": "tft",
   "driver": "ST7789",
   "panel": "1.14-240x135",
+  "spiSupported": true,
   "width": 135,
   "height": 240,
   "rotation": 3,
@@ -365,6 +367,7 @@ Required by type:
   "displayType": "epd",
   "driver": "auto",
   "panel": "2.9-296x128-magtag",
+  "spiSupported": true,
   "mode": "grayscale4",
   "width": 296,
   "height": 128,

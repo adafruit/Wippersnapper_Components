@@ -9,6 +9,7 @@
     "displayType": "epd",
     "driver": "UC8179",
     "panel": "5.83-648x480-mono",
+    "spiSupported": true,
     "mode": "mono",
     "width": 648,
     "height": 480,

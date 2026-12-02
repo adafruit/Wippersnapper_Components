@@ -11,6 +11,7 @@
     "displayType": "epd",
     "driver": "SSD1680",
     "panel": "2.13-250x122-mono-bare",
+    "spiSupported": true,
     "mode": "mono",
     "width": 250,
     "height": 122,

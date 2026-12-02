@@ -101,8 +101,12 @@
                 }
             ]
         },
+        "spiSupported": {
+            "description": "True if this display connects over SPI. If not present, i2cAddresses must be.",
+            "type": "boolean"
+        },
         "i2cAddresses": {
-            "description": "I2C addresses for OLED, LED backpack and character LCD displays (hex strings, e.g. [\"0x3C\", \"0x3D\"]). First entry is the default.",
+            "description": "I2C addresses this display supports (hex strings, e.g. [\"0x3C\", \"0x3D\"]). First entry is the default. If not present, spiSupported must be.",
             "type": "array",
             "items": {
                 "type": "string",
@@ -168,6 +172,18 @@
             "minimum": 1
         }
     },
+    "anyOf": [
+        {
+            "required": [
+                "spiSupported"
+            ]
+        },
+        {
+            "required": [
+                "i2cAddresses"
+            ]
+        }
+    ],
     "allOf": [
         {
             "if": {
@@ -189,11 +205,6 @@
                 ],
                 "not": {
                     "anyOf": [
-                        {
-                            "required": [
-                                "i2cAddresses"
-                            ]
-                        },
                         {
                             "required": [
                                 "rotation"
@@ -243,11 +254,6 @@
                 ],
                 "not": {
                     "anyOf": [
-                        {
-                            "required": [
-                                "i2cAddresses"
-                            ]
-                        },
                         {
                             "required": [
                                 "mode"

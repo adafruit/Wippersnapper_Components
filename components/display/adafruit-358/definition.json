@@ -9,6 +9,7 @@
     "displayType": "tft",
     "driver": "ST7735R",
     "panel": "1.8-128x160",
+    "spiSupported": true,
     "width": 160,
     "height": 128,
     "rotation": 1,

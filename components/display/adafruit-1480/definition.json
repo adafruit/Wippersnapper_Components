@@ -9,6 +9,7 @@
     "displayType": "tft",
     "driver": "ILI9341",
     "panel": "2.2-320x240",
+    "spiSupported": true,
     "width": 240,
     "height": 320,
     "rotation": 1,

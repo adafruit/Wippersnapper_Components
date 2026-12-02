@@ -9,6 +9,7 @@
     "displayType": "epd",
     "driver": "UC8253",
     "panel": "3.7-416x240-mono",
+    "spiSupported": true,
     "mode": "mono",
     "width": 416,
     "height": 240,
