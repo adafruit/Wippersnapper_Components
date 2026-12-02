@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        componentType: [digital, analog, i2c, i2c_output, servo, ds18x20, pwm, pixel, uart, display, expander]
+        componentType: [digital, analog, i2c, servo, ds18x20, pwm, pixel, uart, display, expander]
 
     name: Validate ${{ matrix.componentType }} Component Definition Files
     steps:
@@ -25,7 +25,35 @@ jobs:
         uses: lorennorman/validate-json-action@ec276364a73f1f64e14706fa43462cf84c5829a1
         with:
           schema: /components/${{ matrix.componentType }}/schema.json
-          jsons: components/${{ matrix.componentType }}/*/definition.json
+          jsons: components/${{ matrix.componentType }}/**/definition.json
+
+  validate-display-folder-names:
+    name: Validate Display Folder Names
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check flat display ids
+        run: |
+          EXIT_VALUE=0
+
+          # every display definition lives one level deep: components/display/<id>/definition.json
+          for def in $(find components/display -name definition.json | sort); do
+            dir=${def#components/display/}
+            id=${dir%/definition.json}
+            if [[ ! $id =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+              echo "❌ $def: folder must be one level deep and match ^[a-z0-9]+(-[a-z0-9]+)*$"
+              EXIT_VALUE=1
+              continue
+            fi
+            if (( ${#id} > 63 )); then
+              echo "❌ $id: ${#id} chars, max 63 (ws.display.Add.name)"
+              EXIT_VALUE=1
+            fi
+          done
+
+          [[ $EXIT_VALUE = 0 ]] && echo "✅ display folder names OK"
+          exit $EXIT_VALUE
 
   gather-relevant-files:
     name: Gather Relevant Files
@@ -92,13 +120,13 @@ jobs:
           EXIT_VALUE=0
 
           # external contributors can modify some files
-          EXTERNAL_REGEX="^components\/(digital|analog|i2c|servo|ds18x20|pwm|pixel|uart|i2c_output|display|expander)\/.*\/(definition\.json|image\.(png|jpe?g|gif))$"
+          EXTERNAL_REGEX="^components\/(digital|analog|i2c|servo|ds18x20|pwm|pixel|uart|display|expander)\/.*\/(definition\.json|image\.(png|jpe?g|gif))$"
 
           # folks with write access to the repo (Adafruit team) can change more sensitive files
           # docs and agent skills (Adafruit team only, exempt from the lowercase rule)
           DOCS_REGEX="^(README\.md|\.agents\/.*)$"
 
-          INTERNAL_REGEX="^(\.github\/.*|README\.md|\.agents\/.*|components\/(sensors.json|(digital|analog|i2c|servo|ds18x20|pwm|pixel|uart|i2c_output|display|expander)\/(schema.json|.*\/(definition\.json|image\.(png|jpe?g|gif)))))$"
+          INTERNAL_REGEX="^(\.github\/.*|README\.md|\.agents\/.*|components\/(sensors.json|(digital|analog|i2c|servo|ds18x20|pwm|pixel|uart|display|expander)\/(schema.json|.*\/(definition\.json|image\.(png|jpe?g|gif)))))$"
 
           # apply the appropriate regex based on permissions of the user
           if [[ $CAN_WRITE_TO_REPO ]]; then
