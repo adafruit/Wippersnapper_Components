@@ -1,8 +1,8 @@
 {
   "displayName": "SEN68",
   "vendor": "Sensirion",
-  "productURL": "https://www.adafruit.com/product/6331",
-  "documentationURL": "https://sensirion.com/media/documents/FAFC548D/6AC50BC5/PS_DS_SEN6x.pdf",
+  "productURL": "https://www.digikey.com/en/products/detail/sensirion-ag/SEN68-SIN-T/29807951",
+  "documentationURL": "https://sensirion.com/products/catalog/SEN68",
   "published": false,
   "i2cAddresses": ["0x6B"],
   "subcomponents": [
