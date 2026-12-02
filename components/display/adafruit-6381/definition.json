@@ -5,7 +5,6 @@
     "documentationURL": "https://learn.adafruit.com/adafruit-eink-display-breakouts",
     "published": true,
     "description": "4.2\" 300x400 Monochrome or 4-Gray eInk / ePaper - Bare Display with SSD1683 driver.",
-    "adafruitProductIds": [6381],
     "displayType": "epd",
     "driver": "SSD1683",
     "panel": "4.2-400x300-mono",

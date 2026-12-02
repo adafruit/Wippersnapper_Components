@@ -5,9 +5,6 @@
     "documentationURL": "https://learn.adafruit.com/adafruit-eink-display-breakouts",
     "published": false,
     "description": "2.13\" 250x122 Monochrome or Gray eInk / ePaper bare display with SSD1680Z, for use with an eInk breakout friend.",
-    "adafruitProductIds": [
-        6383
-    ],
     "displayType": "epd",
     "driver": "SSD1680",
     "panel": "2.13-250x122-mono-bare",

@@ -290,7 +290,7 @@ Display components represent TFT and E-Ink/ePaper (EPD) screens, OLEDs, LED back
 
 **Required fields:** `displayName`, `vendor`, `displayType`, `driver`
 
-Optional `adafruitProductIds` (array of integers) lists the Adafruit PIDs a definition covers, e.g. `[4195]`, or `[1447, 292]` for an LCD plus its backpack. A built-in display lists the board's PID. EPDs whose firmware probes the chip at start-up (e.g. MagTag) use `"driver": "auto"`.
+EPDs whose firmware probes the chip at start-up (e.g. MagTag) use `"driver": "auto"`.
 
 #### Display folder names
 
@@ -299,8 +299,6 @@ Each display is one folder, `components/display/<id>/`, one level deep. There is
 | Product | Folder name | Example |
 |---------|-------------|---------|
 | Adafruit product (standalone or built into a board) | `adafruit-<PID>` | `adafruit-4383`, `adafruit-4800` (MagTag) |
-| Adafruit product, alternate driver for the same PID | `adafruit-<PID>-<chip>` | `adafruit-4777-ssd1680` (plain `adafruit-4777` is the `auto` driver) |
-| Adafruit product, earlier panel revision | `adafruit-<PID>-pre<year>` | `adafruit-4195-pre2024` |
 | Third-party product | `<vendor>-<product>` | `lilygo-t-dongle-c5`, `seeed-xiao-expansion` |
 | Generic module | `generic-<chip>` | `generic-pcf8574`, `generic-ssd1306` |
 
@@ -343,7 +341,6 @@ Required by type:
   "displayName": "1.14\" TFT LCD",
   "vendor": "Adafruit",
   "description": "Adafruit 1.14\" 240x135 Color TFT Display + MicroSD Card Breakout - ST7789",
-  "adafruitProductIds": [4383],
   "displayType": "tft",
   "driver": "ST7789",
   "panel": "1.14-240x135",
@@ -363,7 +360,6 @@ Required by type:
 {
   "displayName": "MagTag 2.9\" E-Ink",
   "vendor": "Adafruit",
-  "adafruitProductIds": [4800],
   "displayType": "epd",
   "driver": "auto",
   "panel": "2.9-296x128-magtag",
@@ -383,7 +379,6 @@ Required by type:
 {
   "displayName": "0.96\" 128x64 OLED (SSD1306)",
   "vendor": "Adafruit",
-  "adafruitProductIds": [326],
   "displayType": "oled",
   "driver": "SSD1306",
   "panel": "128x64",

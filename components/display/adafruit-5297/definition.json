@@ -5,7 +5,6 @@
     "documentationURL": "https://learn.adafruit.com/adafruit-monochrome-1-12-in-128x128-oled",
     "published": true,
     "description": "Monochrome 1.12\" 128x128 OLED display with SH1107 driver over I2C.",
-    "adafruitProductIds": [5297],
     "displayType": "oled",
     "driver": "SH1107",
     "panel": "128x128",

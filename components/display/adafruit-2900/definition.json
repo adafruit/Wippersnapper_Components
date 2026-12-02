@@ -5,7 +5,6 @@
     "documentationURL": "https://learn.adafruit.com/adafruit-oled-featherwing",
     "published": true,
     "description": "Monochrome 128x32 OLED FeatherWing display with SSD1306 driver over I2C.",
-    "adafruitProductIds": [2900],
     "displayType": "oled",
     "driver": "SSD1306",
     "panel": "128x32featherwing",

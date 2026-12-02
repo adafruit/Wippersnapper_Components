@@ -5,7 +5,6 @@
     "documentationURL": "https://learn.adafruit.com/adafruit-eink-display-breakouts",
     "published": true,
     "description": "3.7\" 416x240 Monochrome Black/White eInk / ePaper - Bare Display with UC8253 Chipset.",
-    "adafruitProductIds": [6395],
     "displayType": "epd",
     "driver": "UC8253",
     "panel": "3.7-416x240-mono",

@@ -4,9 +4,6 @@
     "productURL": "https://www.adafruit.com/product/5300",
     "published": true,
     "description": "Built-in 1.14\" 240x135 ST7789 TFT on the Adafruit ESP32-S2 TFT Feather.",
-    "adafruitProductIds": [
-        5300
-    ],
     "displayType": "tft",
     "driver": "ST7789",
     "panel": "1.14-240x135",

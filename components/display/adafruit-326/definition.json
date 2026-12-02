@@ -5,9 +5,6 @@
     "documentationURL": "https://learn.adafruit.com/monochrome-oled-breakouts",
     "published": true,
     "description": "Monochrome 0.96\" 128x64 OLED graphic display (SSD1306), STEMMA QT / Qwiic, I2C by default.",
-    "adafruitProductIds": [
-        326
-    ],
     "displayType": "oled",
     "driver": "SSD1306",
     "panel": "128x64",

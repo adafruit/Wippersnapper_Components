@@ -42,15 +42,6 @@
             "minLength": 3,
             "maxLength": 24
         },
-        "adafruitProductIds": {
-            "description": "Adafruit product IDs (PIDs) this definition covers, e.g. [4195]. Include related PIDs that share the definition (backpack + LCD, touch/no-touch variants). For a built-in display, the board's PID.",
-            "type": "array",
-            "items": {
-                "type": "integer",
-                "minimum": 1
-            },
-            "uniqueItems": true
-        },
         "displayType": {
             "description": "The class of display (maps to ws.display.Add DisplayClass enum)",
             "type": "string",

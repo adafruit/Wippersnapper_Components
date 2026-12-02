@@ -5,7 +5,6 @@
     "documentationURL": "https://learn.adafruit.com/adafruit-grayscale-1-5-128x128-oled-display",
     "published": true,
     "description": "Grayscale 1.5\" 128x128 OLED display with SSD1327 driver over I2C.",
-    "adafruitProductIds": [4741],
     "displayType": "oled",
     "driver": "SSD1327",
     "panel": "128x128",

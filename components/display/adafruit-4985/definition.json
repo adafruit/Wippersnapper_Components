@@ -5,9 +5,6 @@
     "documentationURL": "https://learn.adafruit.com/adafruit-funhouse",
     "published": true,
     "description": "Built-in 1.54\" 240x240 ST7789 TFT on the Adafruit FunHouse.",
-    "adafruitProductIds": [
-        4985
-    ],
     "displayType": "tft",
     "driver": "ST7789",
     "panel": "1.54-240x240",

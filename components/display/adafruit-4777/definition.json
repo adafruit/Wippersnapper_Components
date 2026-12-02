@@ -5,7 +5,6 @@
     "documentationURL": "https://learn.adafruit.com/adafruit-2-9-eink-display-breakouts-and-featherwings",
     "published": false,
     "description": "Adafruit 2.9\" Grayscale eInk FeatherWing. Driver chip (ILI0373 or SSD1680) auto-detected at start-up.",
-    "adafruitProductIds": [4777],
     "displayType": "epd",
     "driver": ["ILI0373", "SSD1680"],
     "panel": "2.9-296x128-grayscale4",
