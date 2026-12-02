@@ -178,5 +178,15 @@
     "displayName": "Boolean",
     "defaultPeriod": 900,
     "typeEnum": "T_BOOLEAN"
+  },
+  "gas-concentration-ppb": {
+    "displayName": "Gas Concentration (ppb)",
+    "defaultPeriod": 900,
+    "typeEnum": "T_GAS_CONCENTRATION_PPB"
+  },
+  "gas-concentration-ppm": {
+    "displayName": "Gas Concentration (ppm)",
+    "defaultPeriod": 900,
+    "typeEnum": "T_GAS_CONCENTRATION_PPM"
   }
 }

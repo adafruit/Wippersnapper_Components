@@ -589,3 +589,5 @@ Every sensor type in `sensors.json` has a `defaultPeriod` of **900 seconds (15 m
 | `tvoc`                     | Total Volatile Organic Compounds         |
 | `bytes`                    | Bytes                                    |
 | `boolean`                  | Boolean                                  |
+| `gas-concentration-ppb`    | Gas Concentration (ppb)                  |
+| `gas-concentration-ppm`    | Gas Concentration (ppm)                  |

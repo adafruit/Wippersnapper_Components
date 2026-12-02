@@ -116,6 +116,8 @@ These are the only valid values (must match the pattern in `components/i2c/schem
 | `nox-index` | NOx index | unitless |
 | `bytes` | Raw byte data | bytes |
 | `boolean` | Boolean (true/false) | unitless |
+| `gas-concentration-ppb` | Gas concentration (e.g. formaldehyde/HCHO) | ppb |
+| `gas-concentration-ppm` | Gas concentration | ppm |
 
 **Temperature sensors** almost always include BOTH `ambient-temp` AND `ambient-temp-fahrenheit`.
 The firmware base class handles the degC-to-degF conversion automatically — the driver only
