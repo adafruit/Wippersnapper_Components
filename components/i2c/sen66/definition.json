@@ -2,7 +2,7 @@
   "displayName": "SEN66",
   "vendor": "Sensirion",
   "productURL": "https://www.adafruit.com/product/6331",
-  "documentationURL": "https://sensirion.com/media/documents/FAFC548D/6731FFFA/Sensirion_Datasheet_SEN6x.pdf",
+  "documentationURL": "https://sensirion.com/products/catalog/SEN66",
   "published": true,
   "i2cAddresses": ["0x6B"],
   "subcomponents": [
