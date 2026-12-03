@@ -1,7 +1,7 @@
 {
   "displayName": "PWM Output",
   "vendor": "Generic",
-  "description": "A Pulse-Width-Modulated component with fixed frequency. Duty cycle can be set from 0-255",
+  "description": "A Pulse-Width-Modulated component with fixed frequency. Duty cycle can be set from 0-65535 (16-bit), which the device scales to its pin's PWM resolution",
   "productURL": "https://www.adafruit.com/product/301",
   "documentationURL": "https://learn.adafruit.com/improve-brushed-dc-motor-performance/pwm-and-brushed-dc-motors",
   "published": true,
