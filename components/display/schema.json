@@ -111,6 +111,21 @@
                         }
                     }
                 },
+                "dsi": {
+                    "description": "MIPI DSI configuration (e.g. ESP32-P4). Clock and data lanes are dedicated pads, not GPIOs. Maps to ws.display.DsiInterfaceDescriptor.",
+                    "type": "object",
+                    "properties": {
+                        "bus": {
+                            "description": "DSI bus index (0 if only one DSI peripheral).",
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "pinRst": {
+                            "description": "Optional GPIO for panel reset. Omit when the panel's own controller handles reset (e.g. Raspberry Pi Touch Display 2).",
+                            "type": "string"
+                        }
+                    }
+                },
                 "epdConfig": {
                     "description": "Configuration for EPD displays",
                     "type": "object",
