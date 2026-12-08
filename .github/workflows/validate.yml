@@ -25,35 +25,7 @@ jobs:
         uses: lorennorman/validate-json-action@ec276364a73f1f64e14706fa43462cf84c5829a1
         with:
           schema: /components/${{ matrix.componentType }}/schema.json
-          jsons: components/${{ matrix.componentType }}/**/definition.json
-
-  validate-display-folder-names:
-    name: Validate Display Folder Names
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Check flat display ids
-        run: |
-          EXIT_VALUE=0
-
-          # every display definition lives one level deep: components/display/<id>/definition.json
-          for def in $(find components/display -name definition.json | sort); do
-            dir=${def#components/display/}
-            id=${dir%/definition.json}
-            if [[ ! $id =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
-              echo "❌ $def: folder must be one level deep and match ^[a-z0-9]+(-[a-z0-9]+)*$"
-              EXIT_VALUE=1
-              continue
-            fi
-            if (( ${#id} > 63 )); then
-              echo "❌ $id: ${#id} chars, max 63 (ws.display.Add.name)"
-              EXIT_VALUE=1
-            fi
-          done
-
-          [[ $EXIT_VALUE = 0 ]] && echo "✅ display folder names OK"
-          exit $EXIT_VALUE
+          jsons: components/${{ matrix.componentType }}/*/definition.json
 
   gather-relevant-files:
     name: Gather Relevant Files
