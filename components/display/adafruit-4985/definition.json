@@ -1,0 +1,16 @@
+{
+    "displayName": "FunHouse TFT",
+    "vendor": "Adafruit",
+    "productURL": "https://www.adafruit.com/product/4985",
+    "documentationURL": "https://learn.adafruit.com/adafruit-funhouse",
+    "published": true,
+    "description": "Built-in 1.54\" 240x240 ST7789 TFT on the Adafruit FunHouse.",
+    "displayType": "tft",
+    "driver": "ST7789",
+    "panel": "1.54-240x240",
+    "spiSupported": true,
+    "width": 240,
+    "height": 240,
+    "rotation": 0,
+    "textSize": 3
+}
