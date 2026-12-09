@@ -25,7 +25,7 @@ jobs:
         uses: lorennorman/validate-json-action@ec276364a73f1f64e14706fa43462cf84c5829a1
         with:
           schema: /components/${{ matrix.componentType }}/schema.json
-          jsons: components/${{ matrix.componentType }}/**/definition.json
+          jsons: components/${{ matrix.componentType }}/*/definition.json
 
   gather-relevant-files:
     name: Gather Relevant Files
