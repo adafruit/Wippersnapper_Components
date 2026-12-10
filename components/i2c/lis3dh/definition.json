@@ -1,0 +1,22 @@
+{
+  "displayName": "LIS3DH",
+  "vendor": "STMicroelectronics",
+  "productURL": "https://www.adafruit.com/product/2809",
+  "documentationURL": "https://learn.adafruit.com/adafruit-lis3dh-triple-axis-accelerometer-breakout",
+  "published": false,
+  "i2cAddresses": [ "0x18", "0x19" ],
+  "subcomponents": [
+    {
+      "displayName": "RAW Magnitude",
+      "sensorType": "raw"
+    },
+    {
+      "displayName": "Interrupt Event (Click)",
+      "sensorType": "boolean"
+    },
+    {
+      "displayName": "Acceleration (m/s²)",
+      "sensorType": "accelerometer"
+    }
+  ]
+}
