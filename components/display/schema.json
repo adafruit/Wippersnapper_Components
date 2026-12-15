@@ -4,8 +4,9 @@
     "type": "object",
     "required": [
         "displayName",
+        "vendor",
         "displayType",
-        "vendor"
+        "driver"
     ],
     "additionalProperties": false,
     "properties": {
@@ -42,113 +43,395 @@
             "maxLength": 24
         },
         "displayType": {
-            "description": "Display configuration and type, maps to DisplayAddOrReplace",
-            "type": "object",
-            "required": [
-                "type",
-                "driver"
+            "description": "The class of display (maps to ws.display.Add DisplayClass enum)",
+            "type": "string",
+            "enum": [
+                "unspecified",
+                "epd",
+                "tft",
+                "oled",
+                "led_backpack",
+                "char_lcd"
+            ]
+        },
+        "driver": {
+            "description": "Driver chip name string (e.g. \"SSD1680\", \"ST7789\", \"SSD1306\", \"HT16K33\"), or \"auto\" for an EPD whose firmware probes the chip at start-up (e.g. MagTag). An array lists every driver this definition supports.",
+            "oneOf": [
+                {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                }
+            ]
+        },
+        "panel": {
+            "description": "Panel identifier for same-driver disambiguation. Format: \"{size}-{WxH}-{mode}\" or \"adafruit-{product_id}\". An array lists every panel this definition covers.",
+            "oneOf": [
+                {
+                    "type": "string",
+                    "maxLength": 32
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "maxLength": 32
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                }
+            ]
+        },
+        "spiSupported": {
+            "description": "True if this display connects over SPI. If not present, i2cAddresses must be.",
+            "type": "boolean"
+        },
+        "i2cAddresses": {
+            "description": "I2C addresses this display supports (hex strings, e.g. [\"0x3C\", \"0x3D\"]). First entry is the default. If not present, spiSupported must be.",
+            "type": "array",
+            "items": {
+                "type": "string",
+                "pattern": "^0x[0-9A-Fa-f]{2}$"
+            },
+            "minItems": 1
+        },
+        "width": {
+            "description": "Width of the display, in pixels",
+            "type": "integer",
+            "minimum": 1
+        },
+        "height": {
+            "description": "Height of the display, in pixels",
+            "type": "integer",
+            "minimum": 1
+        },
+        "rotation": {
+            "description": "Default rotation (0-3, 90° steps)",
+            "type": "integer",
+            "enum": [
+                0,
+                1,
+                2,
+                3
+            ]
+        },
+        "textSize": {
+            "type": "integer",
+            "description": "The default text size for the display (Scale of 8x5 px font)"
+        },
+        "mode": {
+            "type": "string",
+            "enum": [
+                "unspecified",
+                "grayscale4",
+                "mono"
             ],
-            "properties": {
-                "type": {
-                    "description": "The type of display",
-                    "type": "string",
-                    "enum": [
-                        "unspecified",
-                        "epd",
-                        "tft"
-                    ]
-                },
-                "driver": {
-                    "description": "The specific driver to use for the display",
-                    "type": "string",
-                    "enum": [
-                        "unspecified",
-                        "epd_ssd1680",
-                        "epd_ili0373",
-                        "tft_st7789"
-                    ]
-                },
-                "spiEpd": {
-                    "description": "Optional EPD SPI configuration.",
-                    "type": "object",
-                    "properties": {
-                        "bus": {
-                            "type": "integer"
-                        }
+            "description": "EPD color mode"
+        },
+        "brightness": {
+            "description": "Brightness level 0 (off) to 15 (full)",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+        },
+        "alignment": {
+            "description": "Text alignment",
+            "type": "string",
+            "enum": [
+                "left",
+                "right"
+            ]
+        },
+        "rows": {
+            "description": "Number of text rows",
+            "type": "integer",
+            "minimum": 1
+        },
+        "columns": {
+            "description": "Number of text columns",
+            "type": "integer",
+            "minimum": 1
+        }
+    },
+    "anyOf": [
+        {
+            "required": [
+                "spiSupported"
+            ]
+        },
+        {
+            "required": [
+                "i2cAddresses"
+            ]
+        }
+    ],
+    "allOf": [
+        {
+            "if": {
+                "properties": {
+                    "displayType": {
+                        "const": "epd"
                     }
                 },
-                "spiTft": {
-                    "description": "Optional TFT SPI configuration.",
-                    "type": "object",
-                    "properties": {
-                        "bus": {
-                            "type": "integer"
-                        }
-                    }
-                },
-                "epdConfig": {
-                    "description": "Optional EPD Configuration",
-                    "type": "object",
-                    "required": [
-                        "mode",
-                        "width",
-                        "height",
-                        "textSize"
-                    ],
-                    "properties": {
-                        "mode": {
-                            "type": "string",
-                            "enum": [
-                                "unspecified",
-                                "grayscale4",
-                                "mono"
+                "required": [
+                    "displayType"
+                ]
+            },
+            "then": {
+                "required": [
+                    "mode",
+                    "width",
+                    "height",
+                    "textSize"
+                ],
+                "not": {
+                    "anyOf": [
+                        {
+                            "required": [
+                                "rotation"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "brightness"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "alignment"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "rows"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "columns"
                             ]
                         }
-                    },
-                    "width": {
-                        "description": "Width of the EPD display, in pixels",
-                        "type": "integer",
-                        "minimum": 1
-                    },
-                    "height": {
-                        "description": "Height of the EPD display, in pixels",
-                        "type": "integer",
-                        "minimum": 1
-                    },
-                    "textSize": {
-                        "type": "integer",
-                        "description": "The default text size for the display (Scale of 8x5 px font) - Possibly Driver specific translation"
+                    ]
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "displayType": {
+                        "const": "tft"
                     }
                 },
-                "tftConfig": {
-                    "description": "Optional TFT Configuration",
-                    "type": "object",
-                    "required": [
-                        "width",
-                        "height",
-                        "rotation",
-                        "textSize"
-                    ],
-                    "properties": {
-                        "width": {
-                            "type": "integer",
-                            "minimum": 1
+                "required": [
+                    "displayType"
+                ]
+            },
+            "then": {
+                "required": [
+                    "width",
+                    "height",
+                    "rotation",
+                    "textSize"
+                ],
+                "not": {
+                    "anyOf": [
+                        {
+                            "required": [
+                                "mode"
+                            ]
                         },
-                        "height": {
-                            "type": "integer",
-                            "minimum": 1
+                        {
+                            "required": [
+                                "brightness"
+                            ]
                         },
-                        "rotation": {
-                            "type": "integer",
-                            "enum": [0, 1, 2, 3]
+                        {
+                            "required": [
+                                "alignment"
+                            ]
                         },
-                        "textSize": {
-                            "type": "integer",
-                            "description": "The default text size for the display (Scale of 8x5 px font) - Possibly Driver specific translation"
+                        {
+                            "required": [
+                                "rows"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "columns"
+                            ]
                         }
+                    ]
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "displayType": {
+                        "const": "oled"
                     }
+                },
+                "required": [
+                    "displayType"
+                ]
+            },
+            "then": {
+                "required": [
+                    "width",
+                    "height",
+                    "textSize"
+                ],
+                "not": {
+                    "anyOf": [
+                        {
+                            "required": [
+                                "mode"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "brightness"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "alignment"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "rows"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "columns"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "displayType": {
+                        "const": "led_backpack"
+                    }
+                },
+                "required": [
+                    "displayType"
+                ]
+            },
+            "then": {
+                "required": [],
+                "not": {
+                    "anyOf": [
+                        {
+                            "required": [
+                                "width"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "height"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "rotation"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "textSize"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "mode"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "rows"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "columns"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "displayType": {
+                        "const": "char_lcd"
+                    }
+                },
+                "required": [
+                    "displayType"
+                ]
+            },
+            "then": {
+                "required": [
+                    "rows",
+                    "columns"
+                ],
+                "not": {
+                    "anyOf": [
+                        {
+                            "required": [
+                                "width"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "height"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "rotation"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "textSize"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "mode"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "brightness"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "alignment"
+                            ]
+                        }
+                    ]
                 }
             }
         }
-    }
+    ]
 }
