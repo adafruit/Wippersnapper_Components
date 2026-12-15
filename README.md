@@ -373,7 +373,7 @@ DS18x20 components represent 1-Wire temperature sensors (e.g. DS18B20).
 
 | Field              | Type   | Description                                                                        |
 |--------------------|--------|------------------------------------------------------------------------------------|
-| `subcomponents`    | array  | Temperature sensor types. Each item must match `ambient-temp` or `ambient-temp-fahrenheit`. |
+| `subcomponents`    | array  | Temperature sensor types. Each item must match `object-temp` or `object-temp-fahrenheit`. |
 | `sensorResolution` | number | Desired sensor read resolution in bits (9–12).                                     |
 
 <details>
@@ -383,7 +383,7 @@ DS18x20 components represent 1-Wire temperature sensors (e.g. DS18B20).
 {
   "displayName": "DS18B20",
   "vendor": "Generic",
-  "subcomponents": ["ambient-temp", "ambient-temp-fahrenheit"],
+  "subcomponents": ["object-temp", "object-temp-fahrenheit"],
   "sensorResolution": 12
 }
 ```
