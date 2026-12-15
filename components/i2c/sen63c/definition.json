@@ -1,0 +1,17 @@
+{
+  "displayName": "SEN63C",
+  "vendor": "Sensirion",
+  "productURL": "https://www.digikey.com/en/products/detail/sensirion-ag/SEN63C-SIN-T/28376966",
+  "documentationURL": "https://sensirion.com/products/catalog/SEN63C",
+  "published": false,
+  "i2cAddresses": ["0x6B"],
+  "subcomponents": [
+    "ambient-temp",
+    "ambient-temp-fahrenheit",
+    "humidity",
+    "pm10-std",
+    "pm25-std",
+    "pm100-std",
+    "co2"
+  ]
+}
