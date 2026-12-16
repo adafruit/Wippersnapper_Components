@@ -1,0 +1,18 @@
+{
+  "displayName": "SEN65",
+  "vendor": "Sensirion",
+  "productURL": "https://www.digikey.com/en/products/detail/sensirion-ag/SEN65-SIN-T/28376979",
+  "documentationURL": "https://sensirion.com/products/catalog/SEN65",
+  "published": false,
+  "i2cAddresses": ["0x6B"],
+  "subcomponents": [
+    "ambient-temp",
+    "ambient-temp-fahrenheit",
+    "humidity",
+    "pm10-std",
+    "pm25-std",
+    "pm100-std",
+    "voc-index",
+    "nox-index"
+  ]
+}

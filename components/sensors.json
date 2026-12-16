@@ -134,5 +134,13 @@
   "tvoc": {
     "displayName": "Total Volatile Organic Compounds",
     "defaultPeriod": 900
+  },
+  "gas-concentration-ppb": {
+    "displayName": "Gas Concentration (ppb)",
+    "defaultPeriod": 900
+  },
+  "gas-concentration-ppm": {
+    "displayName": "Gas Concentration (ppm)",
+    "defaultPeriod": 900
   }
 }
