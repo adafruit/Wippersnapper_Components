@@ -1,0 +1,22 @@
+{
+  "displayName": "SEN68",
+  "vendor": "Sensirion",
+  "productURL": "https://www.digikey.com/en/products/detail/sensirion-ag/SEN68-SIN-T/29807951",
+  "documentationURL": "https://sensirion.com/products/catalog/SEN68",
+  "published": false,
+  "i2cAddresses": ["0x6B"],
+  "subcomponents": [
+    "ambient-temp",
+    "ambient-temp-fahrenheit",
+    "humidity",
+    "pm10-std",
+    "pm25-std",
+    "pm100-std",
+    "voc-index",
+    "nox-index",
+    {
+      "displayName": "Formaldehyde (HCHO)",
+      "sensorType": "gas-concentration-ppb"
+    }
+  ]
+}

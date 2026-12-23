@@ -1,0 +1,16 @@
+{
+  "displayName": "SEN62",
+  "vendor": "Sensirion",
+  "productURL": "https://www.digikey.com/en/products/detail/sensirion-ag/SEN62-SIN-T/29196974",
+  "documentationURL": "https://sensirion.com/products/catalog/SEN62",
+  "published": false,
+  "i2cAddresses": ["0x6B"],
+  "subcomponents": [
+    "ambient-temp",
+    "ambient-temp-fahrenheit",
+    "humidity",
+    "pm10-std",
+    "pm25-std",
+    "pm100-std"
+  ]
+}

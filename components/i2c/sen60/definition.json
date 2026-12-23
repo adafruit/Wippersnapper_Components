@@ -1,0 +1,11 @@
+{
+  "displayName": "SEN60",
+  "vendor": "Sensirion",
+  "published": false,
+  "i2cAddresses": ["0x6C"],
+  "subcomponents": [
+    "pm10-std",
+    "pm25-std",
+    "pm100-std"
+  ]
+}
