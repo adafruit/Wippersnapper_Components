@@ -286,57 +286,69 @@ I2C output components represent I2C-connected display devices such as character 
 
 ### Display
 
-Display components represent SPI-connected TFT and E-Ink (EPD) screens.
+Display components represent TFT and E-Ink/ePaper (EPD) screens, OLEDs, LED backpacks, and character LCDs.
 
-**Required fields:** `displayName`, `vendor`, `displayType`
+**Required fields:** `displayName`, `vendor`, `displayType`, `driver`
 
-The `displayType` object is required and contains:
+EPDs whose firmware probes the chip at start-up (e.g. MagTag) use `"driver": "auto"`.
 
-| Field       | Type   | Description                                                                    |
-|-------------|--------|--------------------------------------------------------------------------------|
-| `type`      | string | **(required)** Display type: `epd` (E-Paper) or `tft`.                        |
-| `driver`    | string | **(required)** Driver: `epd_ssd1680`, `epd_ili0373`, `tft_st7789`, or `unspecified`. |
-| `spiEpd`    | object | Optional SPI bus config for EPD displays (`{ "bus": <int> }`).                 |
-| `spiTft`    | object | Optional SPI bus config for TFT displays (`{ "bus": <int> }`).                 |
-| `epdConfig` | object | EPD-specific config (see below). Required fields: `mode`, `width`, `height`, `textSize`. |
-| `tftConfig` | object | TFT-specific config (see below). Required fields: `width`, `height`, `rotation`, `textSize`. |
+#### Display folder names
 
-**EPD config (`epdConfig`):**
+Each display is one folder, `components/display/<id>/`, one level deep. There is **one definition per product sold or form factor**, even when the settings are identical, so every product can be found directly. Folder names identify the product:
 
-| Field      | Type    | Description                                             |
-|------------|---------|---------------------------------------------------------|
-| `mode`     | string  | Display mode: `unspecified`, `grayscale4`, or `mono`.   |
-| `width`    | integer | Display width in pixels (min 1).                        |
-| `height`   | integer | Display height in pixels (min 1).                       |
-| `textSize` | integer | Default text size (scale of 8×5 px font).               |
+| Product | Folder name | Example |
+|---------|-------------|---------|
+| Adafruit product (standalone or built into a board) | `adafruit-<PID>` | `adafruit-4383`, `adafruit-4800` (MagTag) |
+| Third-party product | `<vendor>-<product>` | `lilygo-t-dongle-c5`, `seeed-xiao-expansion` |
+| Generic module | `generic-<chip>` | `generic-pcf8574`, `generic-ssd1306` |
 
-**TFT config (`tftConfig`):**
+Names use `[a-z0-9-]` only and are at most 63 characters (the `ws.display.Add.name` limit).
 
-| Field      | Type    | Description                                             |
-|------------|---------|---------------------------------------------------------|
-| `width`    | integer | Display width in pixels (min 1).                        |
-| `height`   | integer | Display height in pixels (min 1).                       |
-| `rotation` | integer | Screen rotation: `0`, `1`, `2`, or `3`.                 |
-| `textSize` | integer | Default text size (scale of 8×5 px font).               |
+All display settings are top-level fields. `displayType` selects which of the type-specific fields apply; fields for other types are rejected. Every display must have `spiSupported`, `i2cAddresses`, or both.
+
+| Field          | Type    | Description |
+|----------------|---------|-------------|
+| `displayType`  | string  | **(required)** `epd`, `tft`, `oled`, `led_backpack`, or `char_lcd` (maps to the `ws.display.Add` DisplayClass). |
+| `driver`       | string or array | **(required)** Driver chip name (`SSD1680`, `ST7789`, `SSD1306`, `HT16K33`), or `auto` for an EPD that probes its chip; or an array of them. |
+| `panel`        | string or array | Panel identifier to tell apart panels on the same driver, or an array of them. |
+| `spiSupported` | boolean | Display connects over SPI. |
+| `i2cAddresses` | array   | I2C addresses display supports as hex strings, first is the default. |
+| `width`        | integer | Width in pixels (`epd`, `tft`, `oled`). |
+| `height`       | integer | Height in pixels (`epd`, `tft`, `oled`). |
+| `rotation`     | integer | Rotation `0`–`3` (`tft`, `oled`). |
+| `textSize`     | integer | Default text size, scale of the 8×5 px font (`epd`, `tft`, `oled`). |
+| `mode`         | string  | `mono`, `grayscale4`, or `unspecified` (`epd`). |
+| `brightness`   | integer | `0`–`15` (`led_backpack`). |
+| `alignment`    | string  | `left` or `right` (`led_backpack`). |
+| `rows`         | integer | Text rows (`char_lcd`). |
+| `columns`      | integer | Text columns (`char_lcd`). |
+
+Required by type:
+
+| `displayType`  | Required fields |
+|----------------|-----------------|
+| `epd`          | `mode`, `width`, `height`, `textSize` |
+| `tft`          | `width`, `height`, `rotation`, `textSize` |
+| `oled`         | `width`, `height`, `textSize` |
+| `char_lcd`     | `rows`, `columns` |
+| `led_backpack` | none |
 
 <details>
 <summary>Example: TFT display</summary>
 
 ```json
 {
-  "displayName": "1.14\" TFT LCD Display",
+  "displayName": "1.14\" TFT LCD",
   "vendor": "Adafruit",
   "description": "Adafruit 1.14\" 240x135 Color TFT Display + MicroSD Card Breakout - ST7789",
-  "displayType": {
-    "type": "tft",
-    "driver": "tft_st7789",
-    "tftConfig": {
-      "height": 240,
-      "width": 135,
-      "rotation": 3,
-      "textSize": 3
-    }
-  }
+  "displayType": "tft",
+  "driver": "ST7789",
+  "panel": "1.14-240x135",
+  "spiSupported": true,
+  "width": 135,
+  "height": 240,
+  "rotation": 3,
+  "textSize": 3
 }
 ```
 </details>
@@ -346,19 +358,34 @@ The `displayType` object is required and contains:
 
 ```json
 {
-  "displayName": "MagTag - 2.9\" E-Ink Display",
+  "displayName": "MagTag 2.9\" E-Ink",
   "vendor": "Adafruit",
-  "description": "Adds the Adafruit MagTag's 2.9\" E-Ink display to your project.",
-  "displayType": {
-    "type": "epd",
-    "driver": "unspecified",
-    "epdConfig": {
-      "mode": "unspecified",
-      "width": 296,
-      "height": 128,
-      "textSize": 3
-    }
-  }
+  "displayType": "epd",
+  "driver": "auto",
+  "panel": "2.9-296x128-magtag",
+  "spiSupported": true,
+  "mode": "grayscale4",
+  "width": 296,
+  "height": 128,
+  "textSize": 3
+}
+```
+</details>
+
+<details>
+<summary>Example: OLED display</summary>
+
+```json
+{
+  "displayName": "0.96\" 128x64 OLED (SSD1306)",
+  "vendor": "Adafruit",
+  "displayType": "oled",
+  "driver": "SSD1306",
+  "panel": "128x64",
+  "i2cAddresses": ["0x3D", "0x3C"],
+  "width": 128,
+  "height": 64,
+  "textSize": 1
 }
 ```
 </details>
